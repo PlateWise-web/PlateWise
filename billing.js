@@ -2,7 +2,8 @@
 (() => {
   const CFG = {
     env: "sandbox",                       // "production" when you go live
-    token: "live_89bea30cb8337636d35348852fa",     // test_... or live_...  (public, safe here)
+    token: "test_e1533324556918a73b0920d6727	
+",     // test_... or live_...  (public, safe here)
     monthly: "pri_01m8xxf1wrppxn07fkg74g0d7p",    // pri_...
     yearly: "pri_01m8xxjefce52b1t9bzwa8ecvy",      // pri_...
   };
