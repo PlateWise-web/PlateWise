@@ -1,7 +1,8 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>PlateWise Planner</title>
+<title>PlateWise: 7-Day Meal Planner and Grocery List</title>
+<meta name="description" content="PlateWise builds a seven-day meal plan and grocery list around your diet, allergies, calories and budget. For ages 13+.">
 <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="shortcut icon" href="/favicon.ico" />
@@ -129,6 +130,7 @@ main{max-width:none;padding:0 clamp(16px,5vw,72px) 40px}
 .steps{display:flex;gap:10px 28px;flex-wrap:wrap;justify-content:center;color:var(--muted);font-size:.95rem}
 body.started #landing{display:none}body:not(.started) .wiz,body:not(.started) #dots{display:none!important}
 footer{padding:28px 16px 36px;border-top:1px solid var(--border);font-size:.85rem;color:var(--muted);display:flex;gap:6px 18px;justify-content:center;flex-wrap:wrap}
+footer a{color:inherit;text-decoration:underline}
 footer button{background:none;border:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;padding:0}
 #banner{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--border);padding:16px clamp(16px,4vw,48px);display:flex;gap:14px 24px;align-items:center;flex-wrap:wrap;justify-content:space-between}
 #banner p{margin:0;flex:1 1 360px;font-size:.9rem}#banner div{display:flex;gap:8px}#banner a{color:var(--accent)}
@@ -163,7 +165,7 @@ body.pgmode #landing,body.pgmode .wiz,body.pgmode #dots,body.pgmode #out{display
 .back{margin-bottom:10px}.tip{font-size:.78rem;color:var(--accent);margin-top:3px}.ok{color:var(--accent)}
 .panel{background:var(--card)}.card{box-shadow:var(--shadow)}
 .scrim{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-body.started nav.top,body.started footer button{display:none}
+body.started nav.top,body.started footer button,body.started footer a{display:none}
 .pro{background:var(--accent);color:var(--accent-t);font:800 .65rem system-ui;padding:2px 7px;border-radius:999px;margin-left:4px;vertical-align:2px}
 .prinline{max-height:340px;overflow:auto;border:1.5px solid var(--border);border-radius:16px;padding:8px 12px;background:var(--card)}
 #plans .modal{max-width:540px}#plans .pricegrid{grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}#plans .now{font-size:1.9rem}
@@ -261,7 +263,7 @@ nav.top::-webkit-scrollbar{display:none}nav.top{padding-left:14px;padding-right:
 
 <main>
 <section id="landing"><h1>Your pal for <em>meal prepping</em></h1>
-<p>Tell us how you eat, what you can’t eat and what you can spend. You get a seven-day menu and a grocery list. Free to use, no card needed.</p>
+<p>Tell us how you eat, what you can’t eat and what you can spend. You get a seven-day menu and a grocery list. Free to start, no card needed. For ages 13+.</p>
 <button class="btn cta" id="start">Get started free</button>
 <div class="steps"><span>1. Choose diet and budget</span><span>2. Get a 7-day menu</span><span>3. Use the grocery list</span></div><div class="lf">
 <div class="hd"><small>Features</small><h2>Everything you need to eat well on budget</h2><p>From a quick photo of your plate to a full week of meals and a shopping list.</p></div>
@@ -301,14 +303,14 @@ nav.top::-webkit-scrollbar{display:none}nav.top{padding-left:14px;padding-right:
   <h3 class="sub">Not sure? Work out your calories</h3>
   <div class="panel">
     <div><label for="kSex">Sex</label><select id="kSex"><option>female</option><option>male</option></select></div>
-    <div><label for="kAge">Age</label><input class="t" id="kAge" type="number" min="1" max="100"></div>
+    <div><label for="kAge">Age</label><input class="t" id="kAge" type="number" min="13" max="100"></div>
     <div><label for="kH">Height (cm)</label><input class="t" id="kH" type="number" min="40" max="230"></div>
     <div><label for="kW">Weight (kg)</label><input class="t" id="kW" type="number" min="3" max="250"></div>
     <div><label for="kAct">Activity</label><select id="kAct"><option>sedentary</option><option>lightly active</option><option selected>moderately active</option><option>very active</option></select></div>
     <div><label for="kGoal">Goal</label><select id="kGoal"><option>lose weight</option><option selected>maintain weight</option><option>gain weight</option></select></div>
   </div>
   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn alt" id="kBtn">🧮 Calculate my calories</button><button class="btn alt" id="phBtn">📷 Send a photo of your meal to count calories</button><button class="btn alt" id="phPick" hidden>Choose a saved photo</button><input type="file" id="phIn" accept="image/*" hidden></div><p class="note" id="phLeft" style="margin-top:8px"></p><p class="note" id="phNote"></p>
-  <p class="note" id="kNote">Sent to an online service (see the Privacy Policy). Sends the sex, age, height, weight, activity and goal you enter. It’s an estimate, not medical advice (for children and teenagers, ask a parent or doctor), and you can edit the range above.</p>
+  <p class="note" id="kNote">Sent to an online service (see the Privacy Policy). Sends the sex, age, height, weight, activity and goal you enter. It’s an estimate, not medical advice and you can edit the range above. Under 18? Ask a parent or doctor first.</p>
   <p class="note">Every day is built to land inside your range, never under or over it, with a balanced split of protein, carbs and fat.</p>
   <div class="navrow"><button class="btn alt" id="b1">← Back</button><button class="btn wide" id="n1">Next →</button></div></div>
 
@@ -342,11 +344,11 @@ nav.top::-webkit-scrollbar{display:none}nav.top{padding-left:14px;padding-right:
   <div class="days" id="days"></div>
   <h2 class="t">🛒 Grocery list</h2>
   <div class="card"><div class="glist" id="groc"></div></div>
-  <p class="note" style="text-align:center">Costs and macros are estimates. Not medical or dietary advice. Tap ↻ on any meal to swap it.</p>
+  <p class="note" style="text-align:center">Costs and macros are estimates. Not medical or dietary advice. Do not change the way you eat before talking to a doctor or nutrition specialist. Tap ↻ on any meal to swap it.</p>
 </div>
 
 </main>
-<footer><span>© PlateWise 2026</span><button onclick="openLegal('privacy')">Privacy Policy</button><button onclick="openLegal('terms')">Terms of Service</button><button onclick="openLegal('refunds')">Refund Policy</button><button onclick="openLegal('cookies')">Cookie Policy</button><button onclick="$('banner').hidden=false">Cookie settings</button></footer>
+<footer><span>© PlateWise 2026</span><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Service</a><a href="/refunds">Refund Policy</a><button onclick="openLegal('cookies')">Cookie Policy</button><button onclick="$('banner').hidden=false">Cookie settings</button></footer>
 
 <div class="scrim" id="prices" hidden><div class="modal" style="max-width:440px"><h3>Ingredient prices</h3><p class="note" style="margin:0 0 10px">Price per kg, per litre, or each, in your currency.</p><div id="prListOld"></div><button class="btn alt" style="width:100%;margin-top:14px" id="prClose">Done</button></div></div>
 
@@ -384,14 +386,14 @@ nav.top::-webkit-scrollbar{display:none}nav.top{padding-left:14px;padding-right:
 <div class="scrim" id="plans" hidden><div class="modal"><h3>Upgrade to PlateWise Pro</h3><p class="note" id="plFeat" style="margin:-6px 0 0"></p>
 <ul class="ticks" id="plTicks"></ul><div class="pricegrid"><div class="pbox"><h4>Monthly</h4><div class="now">$3.99<small>/mo</small></div><button class="btn" onclick="checkout('monthly')">Start 7-day free trial</button><div class="then">then $3.99/month</div></div>
 <div class="pbox best"><span class="badge">30% OFF</span><h4>Yearly</h4><div class="was">$47.88/yr</div><div class="now">$33.52<small>/yr</small></div><button class="btn" onclick="checkout('yearly')">Start 7-day free trial</button><div class="then">then $33.52/year</div></div></div>
-<p class="note">Cancel anytime. See our <a href="#" onclick="openLegal('refunds');return false" style="color:var(--accent)">Refund Policy</a>.</p><button class="btn alt" style="width:100%;margin-top:10px" id="plX">Not now</button></div></div>
+<p class="note">You must be 18 or older to subscribe. Cancel anytime. See our <a href="/refunds" target="_blank" rel="noopener" style="color:var(--accent)">Refund Policy</a>.</p><button class="btn alt" style="width:100%;margin-top:10px" id="plX">Not now</button></div></div>
 <div class="scrim" id="auth" hidden><div class="modal"><h3 id="aT">Log in</h3>
 <div id="aNm" hidden><label class="field" for="aName">Name</label><input class="t" id="aName" autocomplete="name"></div>
 <label class="field" for="aEm">Email</label><input class="t" id="aEm" type="email" autocomplete="email">
 <label class="field" for="aPw">Password (8+ characters)</label><input class="t" id="aPw" type="password" autocomplete="current-password">
-<label class="chk" id="aCons" hidden><input type="checkbox" id="aAgree"><span>I agree to the <a href="#" onclick="openLegal('terms');return false">Terms of Service</a> and have read the <a href="#" onclick="openLegal('privacy');return false">Privacy Policy</a>.</span></label>
+<label class="chk" id="aCons" hidden><input type="checkbox" id="aAgree"><span>I am 13 or older (with a parent’s permission if under 18), I agree to the <a href="/terms" target="_blank" rel="noopener">Terms of Service</a> and have read the <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>
 <p class="note" id="aMsg"></p><button class="btn" style="width:100%;margin-top:8px" id="aGo">Log in</button>
-<p class="or">or</p><button class="btn alt" style="width:100%;margin-top:8px" id="aGo2"><svg width="18" height="18" viewBox="0 0 48 48" style="vertical-align:-3px;margin-right:8px"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-2.9-.8-4.7s.3-3.3.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.3 0 11.7-2.1 15.6-5.7l-7.4-5.7c-2.1 1.4-4.8 2.3-8.2 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>Continue with Google</button>
+<p class="note">PlateWise is for ages 13+. By logging in or continuing with Google, you confirm you are 13 or older, have a parent’s permission if under 18, and accept the <a href="/terms" target="_blank" rel="noopener">Terms</a> and <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a>.</p><p class="or">or</p><button class="btn alt" style="width:100%;margin-top:8px" id="aGo2"><svg width="18" height="18" viewBox="0 0 48 48" style="vertical-align:-3px;margin-right:8px"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-2.9-.8-4.7s.3-3.3.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.3 0 11.7-2.1 15.6-5.7l-7.4-5.7c-2.1 1.4-4.8 2.3-8.2 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>Continue with Google</button>
 <button class="btn alt" style="width:100%;margin-top:8px" id="aSw">No account? Create one</button>
 <button class="btn alt" style="width:100%;margin-top:8px" id="aX">Cancel</button></div></div>
 <div class="scrim" id="legal" hidden><div class="modal legal"><h3 id="lgT"></h3><div id="lgB"></div><button class="btn alt" style="width:100%;margin-top:14px" id="lgX">Close</button></div></div>
@@ -603,54 +605,6 @@ $("chatIn").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault(
 
 const CONTACT="platewiseIO.support@gmail.com";
 const LEGAL={
-privacy:["Privacy Policy",`<p>Last updated: December 3, 2026. Operator: [your name or company], contact: ${CONTACT}.</p>
-<p>PlateWise is a meal-planning app. This policy explains what information we handle, why, who else sees it, how long we keep it and what choices you have. We try to keep it plain and short on data: we collect only what the app needs, we have no ads and no analytics, and we never sell your data.</p>
-<h4>1. Information we collect</h4>
-<p><b>Account details.</b> If you sign up with email, we store your name, email address and a password (the password is handled by our sign-in provider, Supabase, and we can’t read it). If you use Google sign-in, we receive your name and email from Google. We don’t ask for your age, phone number, address or location.</p>
-<p><b>Saved weeks.</b> When you tap “Save to history”, we store that week: the menu, diet, allergies, number of people, calorie range, budget and currency. Allergies can be health-related, so they are stored only after you choose to save a week.</p>
-<p><b>Choices stored in your browser.</b> Your diet, allergies, calories, budget, country, favourite foods, custom meals and price edits stay in your browser while you plan. They are not sent to us unless you save a week.</p>
-<p><b>Body details for the calorie calculator.</b> If you use it, you enter sex, age, height, weight, activity level and goal. The estimate is worked out on your device. These details are not sent to us or to anyone else, and are not stored.</p>
-<p><b>Meal log.</b> If you log meals, we store each entry (its name, meal type, calories, protein, carbs, fat, the date, and whether it came from a plan, a photo or manual entry) in your account so you can see your history. If the cloud log isn’t available, entries are kept in your browser instead. You can delete your meal log in Settings.</p>
-<p><b>Meal photos.</b> If you choose to upload a photo of a meal, it is used only to estimate the foods, portions and nutrition in it. We don’t save the photo in your account.</p>
-<p><b>Support chat.</b> What you type in the support chat is used to answer you. Please don’t include personal or health details.</p>
-<p><b>Technical data.</b> Like any website, the services that deliver the app (our web host, jsDelivr, Supabase and, if you accept optional cookies, Google Fonts) can see your IP address and basic request details such as your browser type. We don’t use this to track you.</p>
-<p><b>What we don’t collect.</b> We don’t collect payment card details, advertising IDs or precise location, and we don’t build advertising profiles.</p>
-<h4>2. How we use your information</h4>
-<ul><li>To create and secure your account and keep you logged in.</li><li>To build your meal plan and grocery list, and to save and show your history.</li><li>To run the optional AI features you choose to use (see section 3).</li><li>To answer your support messages and requests.</li><li>To keep the service safe, fix problems and meet legal obligations.</li></ul>
-<p>Where the law requires a legal basis, we rely on: performing our service for you (account and saved weeks), your consent (AI features you choose to use, optional cookies), and our legitimate interest in keeping the service secure and working.</p>
-<h4>3. AI features</h4>
-<p>These features send information to advanced AI models, through our own server, only when you use them. We don’t use your information to advertise to you. We keep a daily count of how many times you use each AI feature so we can apply the free daily limits. We don’t keep the content of your requests.</p>
-<ul><li><b>Meal photo:</b> sends the photo you choose, plus any extra details you type about the meal. You are asked to confirm before your first photo is sent.</li><li><b>Price check (Pro):</b> sends your country, currency and ingredient names.</li><li><b>Meal calorie count (Pro):</b> sends the meal description you type.</li><li><b>Prep guide:</b> sends meal and ingredient names, your diet type and your allergies.</li><li><b>Support chat:</b> sends what you type.</li></ul>
-<p>The calorie calculator does not use AI and sends nothing. Estimates from AI can be wrong. They are not medical or dietary advice.</p>
-<h4>4. Who we share information with</h4>
-<p>We use these service providers to run PlateWise. They handle information only to provide their service to us:</p>
-<ul><li><b>Supabase</b>: accounts, sign-in, saved weeks, your meal log, and the server that passes AI requests on.</li><li><b>Google</b>: optional Google sign-in, and fonts if you accept optional cookies.</li><li><b>AI provider</b>: the advanced AI models that power the AI features above, when you use them.</li><li><b>jsDelivr</b>: delivers the sign-in script to your browser.</li><li><b>Our web host</b>: serves the app to you.</li><li><b>Paddle</b>: our Merchant of Record for Pro subscriptions. Paddle receives your email and payment details to process payments, tax, invoices and refunds. We never see your card details; we store your subscription status and Paddle customer and subscription IDs.</li></ul>
-<p>We don’t sell your data or share it for advertising. We may disclose information if the law requires it, or to protect the rights and safety of our users or the service.</p>
-<h4>5. Where your information is processed</h4>
-<p>Our providers may process information in countries other than yours, including countries with different data protection rules. Where the law requires it, we rely on safeguards such as the providers’ standard contractual terms.</p>
-<h4>6. How long we keep it</h4>
-<p>We keep your account, saved weeks and meal log until you delete them. You can delete saved weeks and your meal log yourself in Settings at any time. To delete your account and email, write to ${CONTACT} and we will remove it. Photos and calculator inputs are not stored in your account. Information held by our AI provider is subject to that provider’s own retention terms.</p>
-<h4>7. Security</h4>
-<p>Connections to the app and to our sign-in and storage provider use encryption in transit, and saved weeks are linked to your account. No system is perfectly secure, so please use a strong, unique password and keep it private.</p>
-<h4>8. Children and families</h4>
-<p>PlateWise can be used by people of any age. We don’t ask for your age when you sign up, we have no ads, and we don’t profile anyone, including children. We collect only what the app needs, as described above.</p>
-<p>If you are a child, please ask a parent or guardian to help you before creating an account or using features that send information to an AI service, such as meal photos and the calorie calculator. Calorie numbers are rough estimates and are not a substitute for advice from a doctor or dietitian, especially for children and teenagers.</p>
-<p>A parent or guardian can write to ${CONTACT} to see, correct or delete a child’s information, and we will act on it. If you believe a child has given us information without a parent’s agreement where the law requires it, tell us and we will delete it.</p>
-<h4>9. Your rights and choices</h4>
-<p>Depending on where you live, you may have the right to: access the information we hold about you; correct it; delete it; receive a copy of it; object to or restrict how we use it; and withdraw consent at any time (for example by not using the AI features or by changing your cookie choice in the footer). To use any of these rights, write to ${CONTACT}. You also have the right to complain to your local data protection authority.</p>
-<h4>10. Cookies and browser storage</h4>
-<p>We use browser storage for your theme, your cookie choice, your sign-in session and a few small settings, not for advertising or analytics. See the Cookie Policy for the full list.</p>
-<h4>11. Changes to this policy</h4>
-<p>If we change this policy in a meaningful way, we will update the date at the top and, where appropriate, tell you in the app.</p>
-<h4>12. Contact</h4>
-<p>Questions or requests about your information: ${CONTACT}.</p>`],
-terms:["Terms of Service",`<p>Last updated: December 3, 2026.</p>
-<h4>Using PlateWise</h4><p>PlateWise is a meal-planning tool with a free plan and a paid Pro subscription. PlateWise can be used at any age. You’re responsible for keeping your password safe. Don’t misuse the service or try to break it.</p>
-<h4>Subscriptions and payments</h4><p>PlateWise Pro is a subscription that renews automatically until cancelled. Our order process is conducted by our online reseller Paddle.com. Paddle.com is the Merchant of Record for all our orders. Paddle provides all customer service inquiries and handles returns. See the Refund Policy.</p>
-<h4>Not advice</h4><p>Meal plans, costs and nutrition numbers are estimates. They are not medical, dietary or allergy advice. Always check food labels and ask a doctor or dietitian before changing how you eat, especially on restrictive diets.</p>
-<h4>Availability and liability</h4><p>The service is provided as is and may change or stop. To the extent the law allows, we aren’t liable for losses from using it. Your legal rights as a consumer are not affected.</p>
-<h4>Governing law and contact</h4><p>[Your country or state] law applies. Questions: ${CONTACT}.</p>`],
-refunds:["Refund Policy",`<p>Last updated: December 3, 2026.</p><p>Both plans start with a 7-day free trial. After that, subscriptions are billed monthly ($3.99) or yearly ($33.52, a 30% discount off the $47.88 yearly price). You can cancel anytime during the trial at no charge, or anytime after from Settings, in which case you keep access until the end of the period you already paid for.</p><p>You can request a full refund within 14 days of any charge, through <a href="https://paddle.net" target="_blank" rel="noopener">paddle.net</a> or by emailing ${CONTACT}. Payments and refunds are handled by Paddle, our Merchant of Record. Your statutory consumer rights are not affected.</p>`],
 cookies:["Cookie Policy",`<p>Last updated: November 26, 2026. We use browser storage, not advertising or analytics cookies.</p>
 <h4>What we store</h4><p><b>pw-theme</b>: your light or dark choice. <b>pw-consent</b>: your answer to the cookie banner. <b>Supabase session</b>: keeps you logged in, only if you log in. <b>pw-phc</b>: remembers that you confirmed the meal-photo notice. <b>pw-goal</b>: your daily calorie goal for the meal log. <b>pw-log</b>: your meal log, only if the cloud log isn’t available. These are needed to run the features you use.</p>
 <h4>Optional</h4><p>If you accept, we load fonts from Google Fonts, which shares your IP address with Google. If you reject, the page uses fallback fonts.</p>
@@ -676,7 +630,7 @@ $("aGo").onclick=async()=>{
   const e=$("aEm").value.trim(),p=$("aPw").value,m=$("aMsg");
   if(!sbReady){m.textContent="Sign-in is unavailable right now.";return}
   if(!e||p.length<8){m.textContent="Enter your email and a password of at least 8 characters.";return}
-  if(mode==="up"&&!$("aAgree").checked){m.textContent="Please tick the box to accept the Terms and Privacy Policy.";return}
+  if(mode==="up"&&!$("aAgree").checked){m.textContent="Please confirm your age and accept the Terms.";return}
   if(mode==="up"&&!$("aName").value.trim()){m.textContent="Please enter your name.";return}
   m.textContent="Please wait…";
   const r=mode==="in"?await sb.auth.signInWithPassword({email:e,password:p}):await sb.auth.signUp({email:e,password:p,options:{data:{name:$("aName").value.trim()}}});
@@ -690,15 +644,15 @@ $("delData").onclick=async()=>{await refreshUser();if(!user)return;if(!confirm("
 if(sbReady)sb.auth.onAuthStateChange((ev,ses)=>{user=ses?ses.user:null;updateUI()});
 refreshUser().then(updateUI);
 $("aGo2").onclick=async()=>{const m=$("aMsg");if(!sbReady){m.textContent="Sign-in is unavailable right now.";return}
-  if(mode==="up"&&!$("aAgree").checked){m.textContent="Please tick the box to accept the Terms and Privacy Policy.";return}
+  if(mode==="up"&&!$("aAgree").checked){m.textContent="Please confirm your age and accept the Terms.";return}
   try{sessionStorage.setItem("pw-go","1")}catch(e){}
   const r=await sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname}});if(r.error)m.textContent=r.error.message};
 const PAGES={
 how:["How it works","From a few questions to a full week of meals.",[["1. Create a free account","Sign up with your name, email and a password, or continue with Google. No card is needed."],["2. Tell us how you eat","Pick a diet (no restrictions, vegetarian, vegan, carnivore or raw carnivore), tick any allergies and add foods you love."],["3. Set budget, calories and meals","Choose your country, currency and weekly budget, then a daily calorie range and how many meals a day (2 to 6)."],["4. Get your week","We pick breakfast, lunch, a snack and dinner for seven days, then try to bring the plan under your budget and calorie limit."],["5. Shop and adjust","Use the grocery list, grouped by category and scaled to your household. Tap ↻ to swap any meal, and save the week to your history."],["Are the costs exact?","No. They are estimates based on ingredient prices that you can edit yourself."]]],
-features:["Features","What’s in PlateWise today.",[["Diet filters","Five diet styles shape which meals can appear."],["Allergy filtering","Gluten, dairy, eggs, nuts and fish can be excluded. It’s a filter, not a guarantee, so always check food labels."],["Budget-aware planning","A cost bar shows your estimated spend against your weekly budget and turns orange when you go over."],["Calorie limit","Set a daily calorie range. Portions are scaled so every day lands inside it."],["Favourite foods","Meals containing your favourites are marked ⭐ and appear more often."],["One-tap swaps","Don’t like a meal? Swap it for another that fits your filters."],["Grocery list","Ingredients are added up across the week, grouped by category, with checkboxes."],["Local price estimates","Pro: an online service estimates and double-checks typical supermarket prices for your country when you generate a week. Edit any price."],["Meal photo scanner","Photograph a meal to get calories and macros for each item. One free scan a day, unlimited with Pro."],["Meal log","Log meals from your plan, a scan or by hand and track them against your daily goal."],["Edit any meal","Change the name, calories, macros and ingredients of any meal in your plan."],["How to prepare","Short step-by-step preparation notes and a flavour tip for every meal in your plan. Free for everyone."],["Saved history","Save weeks to your account and delete them whenever you like."]]],
+features:["Features","What’s in PlateWise today.",[["Diet filters","Five diet styles shape which meals can appear."],["Allergy filtering","Gluten, dairy, eggs, nuts and fish can be excluded. It’s a filter, not a guarantee, so always check food labels."],["Budget-aware planning","A cost bar shows your estimated spend against your weekly budget and turns orange when you go over."],["Calorie limit","Set a daily calorie range. Portions are scaled so every day lands inside it."],["Favourite foods","Meals containing your favourites are marked ⭐ and appear more often."],["One-tap swaps","Don’t like a meal? Swap it for another that fits your filters."],["Grocery list","Ingredients are added up across the week, grouped by category, with checkboxes."],["Local price estimates","Pro: an online service estimates and double-checks typical supermarket prices for your country when you generate a week. Edit any price."],["Meal photo scanner","Photograph a meal to get calories and macros for each item. One free scan a day, unlimited with Pro."],["Meal log","Log meals from your plan, a scan or by hand and track them against your daily goal."],["Edit any meal","Change the name, calories, macros and ingredients of any meal in your plan."],["How to prepare","Pro: short preparation notes and a flavour tip for every meal in your plan."],["Saved history","Save weeks to your account and delete them whenever you like."]]],
 why:["Why PlateWise","A planner that stays on your side.",[["Built around your budget","Price and calories are part of the plan from the start, not an afterthought."],["You stay in control","Edit prices, swap meals and change filters until the week suits you."],["Honest by design","No hidden fees, no fake reviews and no outcome promises. Estimates are labelled as estimates."],["Privacy-minded","No ads and no analytics. We collect only what the app needs, and you can delete saved weeks anytime."],["Not a diet guru","PlateWise helps you organise meals. It does not give medical or dietary advice."]]],
-pricing:["Pricing","Simple pricing, cancel anytime.",[["Is there a free trial?","Yes, 7 days free on either plan. Then it\u2019s $3.99/month, or $33.52/year (30% off the $47.88 yearly price)."],["Can I cancel anytime?","Yes, from Settings. You\u2019ll keep access until the end of your current billing period."],["What about refunds?","See the Refund Policy in the footer."]],"<div class='pricegrid'><div class='pbox'><h4>Monthly</h4><div class='now'>$3.99<small>/mo</small></div><button class='btn' onclick=\"authMode('up');openAuth()\">Start 7-day free trial</button><div class='then'>then $3.99/month</div><div class='wk'>Works out to about $0.92/week</div></div><div class='pbox best'><span class='badge'>30% OFF</span><h4>Yearly</h4><div class='was'>$47.88/yr</div><div class='now'>$33.52<small>/yr</small></div><button class='btn' onclick=\"authMode('up');openAuth()\">Start 7-day free trial</button><div class='then'>then $33.52/year (30% off the $47.88 price)</div><div class='wk'>Works out to about $0.64/week</div></div></div>"],
-faq:["FAQ","Quick answers.",[["Do I need an account?","Yes. Sign up with email or Google to use the planner and keep your saved weeks."],["How much does it cost?","$3.99 a month, or $33.52 a year (30% off the $47.88 yearly price), after a 7-day free trial. See Pricing for details."],["How accurate are costs and calories?","They are estimates. Edit the ingredient prices to match your local shop."],["Is it safe for allergies?","Allergy filters help, but they aren’t medical advice. Always read labels."],["What data do you store?","Your name, email, the weeks you choose to save and the meals you log. See the Privacy Policy for details."],["Can I delete my data?","You can delete saved weeks in Settings. To delete your account, email "+CONTACT+"."],["Do the AI features see my data?","Only when you use them. Meal photos, the meal text you type, ingredient names and support messages are sent to an AI service. The calorie calculator runs on your device and sends nothing."],["Is this medical advice?","No. Talk to a doctor or dietitian before changing how you eat."]]]};
+pricing:["Pricing","Simple pricing, cancel anytime.",[["Is there a free trial?","Yes, 7 days free on either plan. Then it\u2019s $3.99/month, or $33.52/year (30% off the $47.88 yearly price)."],["Can I cancel anytime?","Yes, through the link in your Paddle receipt or at paddle.net. You\u2019ll keep access until the end of your current billing period."],["What about refunds?","You can request a refund within 14 days of a charge. See the Refund Policy."]],"<div class='pricegrid'><div class='pbox'><h4>Monthly</h4><div class='now'>$3.99<small>/mo</small></div><button class='btn' onclick=\"authMode('up');openAuth()\">Start 7-day free trial</button><div class='then'>then $3.99/month</div><div class='wk'>Works out to about $0.92/week</div></div><div class='pbox best'><span class='badge'>30% OFF</span><h4>Yearly</h4><div class='was'>$47.88/yr</div><div class='now'>$33.52<small>/yr</small></div><button class='btn' onclick=\"authMode('up');openAuth()\">Start 7-day free trial</button><div class='then'>then $33.52/year (30% off the $47.88 price)</div><div class='wk'>Works out to about $0.64/week</div></div></div>"],
+faq:["FAQ","Quick answers.",[["Who can use PlateWise?","Anyone aged 13 or over. Under 18s need a parent’s permission, and only adults can subscribe."],["Do I need an account?","Yes. Sign up with email or Google to use the planner and keep your saved weeks."],["How much does it cost?","Basic features are free. Pro is $3.99 a month, or $33.52 a year (30% off the $47.88 yearly price), after a 7-day free trial. See Pricing for details."],["How accurate are costs and calories?","They are estimates. Edit the ingredient prices to match your local shop."],["Is it safe for allergies?","Allergy filters help, but they aren’t medical advice. Always read labels."],["What data do you store?","Your name, email, the weeks you choose to save and the meals you log. See the Privacy Policy for details."],["Can I delete my data?","You can delete saved weeks in Settings. To delete your account, email "+CONTACT+"."],["Do the AI features see my data?","Only when you use them. Meal photos, the meal text you type, ingredient names and support messages are sent to an AI service. The calorie calculator sends the details you enter to the same service."],["Is this medical advice?","No. Talk to a doctor or dietitian before changing how you eat."]]]};
 
 const PRO=["Unlimited meal-photo calorie counts (free: 1 per day)","Price check: prices estimated for your country","Meal calorie count: describe any meal in words and get its calories and macros"];
 PAGES.pricing[3]="<h3 style='margin:0 0 4px'>PlateWise Pro includes</h3><ul class='ticks'>"+PRO.map(t=>"<li>"+t+"</li>").join("")+"</ul>"+PAGES.pricing[3];
@@ -717,7 +671,7 @@ function bal(d){if("cra".includes(S.o.diet))return 0;const cal=dayCal(d);if(!cal
   const p=TYPES.reduce((s,[k])=>s+d[k].p*X(d[k]),0)*4/cal,c=TYPES.reduce((s,[k])=>s+(d[k].c_||0)*X(d[k]),0)*4/cal,f=1-p-c,ex=(v,a,b)=>Math.max(0,a-v,v-b);
   return ex(p,.15,.35)+ex(c,.3,.65)+ex(f,.15,.4)}
 $("kBtn").onclick=async()=>{const n=$("kNote"),v=i=>$(i).value;
-  if(!(+v("kAge")>=1&&+v("kH")>=40&&+v("kW")>=3)){n.textContent="Enter your age, height in cm and weight in kg.";return}
+  if(!(+v("kAge")>=13&&+v("kH")>=40&&+v("kW")>=3)){n.textContent="Enter your age (13 or over), height in cm and weight in kg.";return}
   const ai=await getAI();if(!ai){n.textContent="This feature isn’t available right now. Enter your range by hand.";return}
   n.textContent="Calculating…";
   try{const r=await ai(`Estimate daily calorie needs for: sex ${v("kSex")}, age ${v("kAge")}, height ${v("kH")} cm, weight ${v("kW")} kg, activity ${v("kAct")}, goal ${v("kGoal")}. Use the Mifflin-St Jeor equation with the matching activity multiplier, then lower it about 15% for lose weight or raise it about 10% for gain weight. If the age is under 18, ignore the goal and give a typical healthy daily need for that age instead. Reply with ONLY a JSON object like {"kcal":2000}. No text, no markdown.`,{modelTier:"complex"});
@@ -781,7 +735,5 @@ $("n0").addEventListener("click",phShow);phShow();
 addEventListener("hashchange",route);addEventListener("hashchange",applyView);route();
 $("histBtn").onclick=()=>{location.href="PlateWise.html"};
 </script>
-<script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
-<script src="billing.js"></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}))</script>
 </body></html>
