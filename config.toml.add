@@ -1,2 +1,5 @@
 [functions.paddle-webhook]
 verify_jwt = false
+
+[functions.food-scan]
+verify_jwt = true
