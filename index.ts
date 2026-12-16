@@ -134,6 +134,8 @@ function ask(steps: Step[], r: Req, validate?: (x: any) => boolean): Promise<any
   const live = steps.filter((s) => KEY[s.p]);
   const now = Date.now();
   live.sort((a, b) => Number((cool.get(a.p) ?? 0) > now) - Number((cool.get(b.p) ?? 0) > now)); // stable
+  console.log("order", live.map((s) => `${s.p}:${s.model}`).join(" > "),
+    "| keys set:", (Object.keys(KEY) as Step["p"][]).filter((k) => KEY[k]).join(",") || "none");
   if (!live.length) return Promise.reject(new PErr(500, "no provider keys configured"));
 
   const ctrls = live.map(() => new AbortController());
